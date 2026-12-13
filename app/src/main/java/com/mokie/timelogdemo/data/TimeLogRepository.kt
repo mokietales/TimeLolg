@@ -467,6 +467,44 @@ class TimeLogRepository(
     private fun List<TaskListTrackStateEntity>.toStanding(): Map<Long, TaskCycle.Standing> =
         associate { it.trackId to TaskCycle.Standing(it.skipStreak, it.idle) }
 
+    // ----- Backup -----
+
+    /** Full local dump for export / phone migration. Safe while a timer is running. */
+    suspend fun exportBackupJson(): String = write {
+        BackupCodec.encode(
+            BackupCodec.Snapshot(
+                exportedAtMs = System.currentTimeMillis(),
+                tracks = trackDao.getAllTracks(),
+                inheritance = trackDao.getAllInheritance(),
+                sessions = sessionDao.getAllSessions(),
+                allocations = sessionDao.getAllAllocations(),
+                taskLists = taskListDao.getLists(),
+                taskEntries = taskListDao.getAllEntries(),
+                taskTrackStates = taskListDao.getAllTrackStates()
+            )
+        )
+    }
+
+    /**
+     * Replaces every row with the backup. Caller must stop any running timer first;
+     * this does not touch [tracking].
+     */
+    suspend fun importBackupJson(json: String): Result<Unit> = runCatching {
+        write {
+            val snap = BackupCodec.decode(json)
+            db.withTransaction {
+                db.clearAllTables()
+                if (snap.tracks.isNotEmpty()) trackDao.upsertTracks(snap.tracks)
+                if (snap.inheritance.isNotEmpty()) trackDao.upsertInheritance(snap.inheritance)
+                if (snap.sessions.isNotEmpty()) sessionDao.upsertSessions(snap.sessions)
+                if (snap.allocations.isNotEmpty()) sessionDao.upsertAllocations(snap.allocations)
+                if (snap.taskLists.isNotEmpty()) taskListDao.upsertLists(snap.taskLists)
+                if (snap.taskEntries.isNotEmpty()) taskListDao.upsertEntries(snap.taskEntries)
+                if (snap.taskTrackStates.isNotEmpty()) taskListDao.upsertTrackStates(snap.taskTrackStates)
+            }
+        }
+    }.logFailure("importBackup")
+
     // ----- Plumbing -----
 
     private suspend fun <T> write(block: suspend () -> T): T =

@@ -38,8 +38,11 @@ hand-off is:
 
 1. `./gradlew :app:testDebugUnitTest :app:assembleDebug` (unit tests must pass)
 2. `adb install -r app/build/outputs/apk/debug/app-debug.apk`
-3. `adb shell am start -n com.mokie.timelogdemo/.MainActivity`
+3. `adb shell am start -n com.mokietales.miaoshi/com.mokie.timelogdemo.MainActivity`
 4. Verify the process is alive and no fresh crash logs.
+
+applicationId is `com.mokietales.miaoshi` (do not change without an explicit user
+request + migration plan). Kotlin packages remain `com.mokie.timelogdemo.*`.
 
 The shortcut command from the user is "装一下手机" / "install to phone" — treat
 that as the full sequence above. Do not ask for confirmation between steps.

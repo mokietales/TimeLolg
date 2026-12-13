@@ -19,6 +19,18 @@ interface TrackDao {
     @Query("SELECT * FROM tracks ORDER BY createdAtMs DESC")
     fun observeTracks(): Flow<List<TrackEntity>>
 
+    @Query("SELECT * FROM tracks ORDER BY id ASC")
+    suspend fun getAllTracks(): List<TrackEntity>
+
+    @Query("SELECT * FROM track_inheritance")
+    suspend fun getAllInheritance(): List<TrackInheritanceEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertTracks(tracks: List<TrackEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertInheritance(edges: List<TrackInheritanceEntity>)
+
     @Query("SELECT * FROM tracks WHERE id = :id LIMIT 1")
     suspend fun findTrackById(id: Long): TrackEntity?
 

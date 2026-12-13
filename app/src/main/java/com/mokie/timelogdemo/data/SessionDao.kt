@@ -2,6 +2,7 @@ package com.mokie.timelogdemo.data
 
 import androidx.room.Dao
 import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.Query
 import androidx.room.Transaction
 import androidx.room.Update
@@ -49,6 +50,18 @@ data class SessionAllocationOf(
 
 @Dao
 interface SessionDao {
+    @Query("SELECT * FROM sessions ORDER BY id ASC")
+    suspend fun getAllSessions(): List<SessionEntity>
+
+    @Query("SELECT * FROM session_track_allocation ORDER BY sessionId ASC, trackId ASC")
+    suspend fun getAllAllocations(): List<SessionTrackAllocationEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertSessions(sessions: List<SessionEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertAllocations(allocations: List<SessionTrackAllocationEntity>)
+
     @Insert
     suspend fun insertSession(session: SessionEntity): Long
 

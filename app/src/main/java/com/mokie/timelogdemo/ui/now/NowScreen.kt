@@ -27,11 +27,13 @@ import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.PauseCircleOutline
 import androidx.compose.material.icons.outlined.PlayCircleOutline
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.StopCircle
 import androidx.compose.material.icons.outlined.SwapHoriz
 import androidx.compose.material3.BottomSheetScaffold
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SheetValue
@@ -82,7 +84,8 @@ fun NowScreen(
     stopRequest: StopRequest?,
     onStopRequestHandled: () -> Unit,
     onOpenTrackDetail: (Long) -> Unit,
-    onOpenStarMap: () -> Unit
+    onOpenStarMap: () -> Unit,
+    onOpenSettings: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val summaries by repository.trackSummaries.collectAsState(initial = emptyList())
@@ -197,7 +200,16 @@ fun NowScreen(
         ) {
             PageTitle(
                 eyebrow = TimeFormat.weekdayLong(dayStart),
-                title = "计时"
+                title = "计时",
+                trailing = {
+                    IconButton(onClick = onOpenSettings) {
+                        Icon(
+                            imageVector = Icons.Outlined.Settings,
+                            contentDescription = "设置",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
             )
 
             IdleSection(

@@ -49,6 +49,7 @@ import com.mokie.timelogdemo.ui.now.StopRequest
 import com.mokie.timelogdemo.ui.now.TrackDetailScreen
 import com.mokie.timelogdemo.ui.starmap.StarMapScreen
 import com.mokie.timelogdemo.ui.sessions.SessionsScreen
+import com.mokie.timelogdemo.ui.settings.SettingsScreen
 import com.mokie.timelogdemo.ui.stats.StatsScreen
 import com.mokie.timelogdemo.ui.tasklist.TaskListScreen
 
@@ -64,6 +65,7 @@ private enum class Tab(val title: String, val icon: ImageVector) {
  * Tiny, hand-rolled navigation stack stored as a list of opaque string tokens
  * so it survives `rememberSaveable` without a custom Saver. Tokens:
  *   - "starmap"
+ *   - "settings"
  *   - "detail:<trackId>"
  *
  * The current tab is the implicit "root" at the bottom of the stack. Switching
@@ -121,6 +123,10 @@ fun TimeLogApp(
         if (stack.lastOrNull() != "starmap") stack = stack + "starmap"
     }
 
+    fun pushSettings() {
+        if (stack.lastOrNull() != "settings") stack = stack + "settings"
+    }
+
     fun pop() {
         if (stack.isNotEmpty()) stack = stack.dropLast(1)
     }
@@ -161,7 +167,8 @@ fun TimeLogApp(
                             onStopRequestHandled()
                         },
                         onOpenTrackDetail = { id -> pushDetail(id) },
-                        onOpenStarMap = { pushStarMap() }
+                        onOpenStarMap = { pushStarMap() },
+                        onOpenSettings = { pushSettings() }
                     )
                     Tab.Tasks -> TaskListScreen(
                         repository = repository,
@@ -183,6 +190,11 @@ fun TimeLogApp(
                     repository = repository,
                     onOpenTrackDetail = { id -> pushDetail(id) },
                     onStartTrack = { track -> switchTo(track) },
+                    onBack = { pop() }
+                )
+                top == "settings" -> SettingsScreen(
+                    repository = repository,
+                    session = session,
                     onBack = { pop() }
                 )
                 top.startsWith("detail:") -> {

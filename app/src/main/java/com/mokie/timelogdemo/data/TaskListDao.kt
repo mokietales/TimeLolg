@@ -26,6 +26,21 @@ interface TaskListDao {
     @Query("SELECT * FROM task_lists ORDER BY createdAtMs ASC, id ASC")
     suspend fun getLists(): List<TaskListEntity>
 
+    @Query("SELECT * FROM task_list_entries ORDER BY id ASC")
+    suspend fun getAllEntries(): List<TaskListEntryEntity>
+
+    @Query("SELECT * FROM task_list_track_state")
+    suspend fun getAllTrackStates(): List<TaskListTrackStateEntity>
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertLists(lists: List<TaskListEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertEntries(entries: List<TaskListEntryEntity>)
+
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun upsertTrackStates(states: List<TaskListTrackStateEntity>)
+
     @Query("SELECT * FROM task_lists WHERE id = :listId LIMIT 1")
     suspend fun getList(listId: Long): TaskListEntity?
 
