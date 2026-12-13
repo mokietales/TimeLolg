@@ -2,32 +2,34 @@
 
 ## Versioning & backwards compatibility
 
-Until the human explicitly declares the app has reached **1.0**, there is **no
-backwards-compatibility constraint of any kind**:
+喵时 is **past launch for local data**. Treat on-device user content as durable.
 
-- Data schemas, entity names, table layouts, and column types may change freely
-  at any time.
-- Room migrations are not required — destructive migration is the default.
-  Existing local data on the developer's phone is considered disposable.
-- Public API names (DAOs, Composables, route names, SharedPreferences keys,
-  etc.) may be renamed or removed without deprecation aliases.
-- Stored user content, notes, and preferences will be wiped on schema bumps.
-  Do not write migration code unless explicitly asked.
-- Feature surfaces (tabs, screens, navigation flow) may be reshaped entirely
-  whenever a better idea appears. Do not preserve "for compat" UI.
-- Do not warn the user about losing local data on each change. They already
-  know. Exception: before starting a change that bumps the Room schema
-  version, say so up front (one line) so the user can batch such changes.
-- Plan for 1.0 (agreed 2026-10-24, not before): export Room schemas, write
-  migrations with migration tests, and add JSON data export/import.
+### Data / Room (hard rules)
 
-Rewriting from scratch is allowed and often preferred over patching when the
-mental model has shifted.
+- Production baseline schema is **Room version 7**. Do not lower it.
+- Never call `fallbackToDestructiveMigration` for versions ≥ 7. The only
+  allowed destructive fallback is `fallbackToDestructiveMigrationFrom(…, 1..6)`
+  for pre-launch demo installs.
+- Every schema bump must:
+  1. Raise `@Database(version = …)` by one
+  2. Add an explicit `Migration(from, to)` in `TimeLogMigrations`
+  3. Commit the new JSON under `app/schemas/`
+  4. Add/extend a migration unit test that runs the upgrade on a real fixture
+- Prefer additive changes (new tables/columns with defaults) over renames or
+  drops. If a rename/drop is required, migrate data in SQL inside the Migration.
+- Before starting a change that bumps the Room schema version, say so up front
+  (one line) so the user can batch such changes.
+- JSON export/import is the backup safety net (add/keep it); migrations are the
+  primary path so users do not need to touch a file on every update.
 
-The current state is **pre-1.0**.
+### Code / UI
 
-When the human writes something like "this is 1.0" or "let's freeze 1.0",
-flip this section and start treating data + APIs as durable.
+- Public API names may still be refactored when nothing user-visible breaks.
+- Feature surfaces may evolve, but do not wipe or ignore existing Track /
+  Session / Task list data to make a UI change easier.
+
+Rewriting from scratch is still allowed for UI, not for silently discarding
+stored sessions.
 
 ## Default delivery flow
 
@@ -57,6 +59,7 @@ that as the full sequence above. Do not ask for confirmation between steps.
 | One continuous logged time span | **Session** | 记录 |
 | Apportionment row | **SessionTrackAllocation** | — |
 | Playlist of tracks to work through | **Task list** | 清单 |
+| Product name (for now) | **喵时** | — |
 
 A Session can apportion its time across multiple Tracks. The DAO enforces
 `SUM(allocation.durationMs) == session.durationMs` strictly (no
