@@ -62,7 +62,7 @@ that as the full sequence above. Do not ask for confirmation between steps.
 | One continuous logged time span | **Session** | 记录 |
 | Apportionment row | **SessionTrackAllocation** | — |
 | Playlist of tracks to work through | **Task list** | 清单 |
-| Product name (for now) | **喵时** | — |
+| Product name | **喵时** / **MiaoTime** | — |
 
 A Session can apportion its time across multiple Tracks. The DAO enforces
 `SUM(allocation.durationMs) == session.durationMs` strictly (no

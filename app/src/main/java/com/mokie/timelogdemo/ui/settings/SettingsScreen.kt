@@ -158,6 +158,22 @@ fun SettingsScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp)
         )
+
+        val versionName = remember {
+            runCatching {
+                context.packageManager.getPackageInfo(context.packageName, 0).versionName
+            }.getOrNull().orEmpty()
+        }
+        Text(
+            text = buildString {
+                append("喵时 · MiaoTime")
+                if (versionName.isNotEmpty()) append("  v").append(versionName)
+                append("\n数据默认只在本机。隐私说明见发布页 / 商店详情。")
+            },
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp)
+        )
         Spacer(Modifier.height(32.dp))
     }
 

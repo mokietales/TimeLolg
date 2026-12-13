@@ -47,6 +47,16 @@ cp keystore.properties.example keystore.properties
 - Room **v7** 为上线基线；之后改表必须写 `Migration` + 提交 `app/schemas/`。
 - 设置 → 导出 / 导入 JSON 备份（换机或 Play 版 ↔ APK 版迁移用）。换包名后旧 `com.mokie.timelogdemo` 安装不会自动带数据，请先在旧版导出再导入。
 
+## 商店上架材料
+
+| 文件 | 用途 |
+|---|---|
+| [docs/store/privacy.html](docs/store/privacy.html) | 隐私政策（挂到公网后填 Play） |
+| [docs/store/play-listing.md](docs/store/play-listing.md) | 名称 / 短描述 / 完整描述草稿 |
+| [docs/store/play-console-checklist.md](docs/store/play-console-checklist.md) | Data safety、FGS、明天待办 |
+
+英文名：**MiaoTime** · 中文名：**喵时**
+
 ## 本地范围
 
 当前无账号、无云同步。计时通知、桌面小组件、快捷设置磁贴可用。

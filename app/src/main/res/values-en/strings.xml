@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MiaoTime</string>
+    <string name="widget_tracks_label">MiaoTime · Tracks</string>
+    <string name="widget_tracks_description">Tap a track to start timing; pause and stop from the widget</string>
+    <string name="widget_quick_label">MiaoTime · Quick</string>
+    <string name="widget_quick_description">Start, pause, resume, and stop timing in one tap</string>
+    <string name="tile_label">MiaoTime timer</string>
+</resources>
