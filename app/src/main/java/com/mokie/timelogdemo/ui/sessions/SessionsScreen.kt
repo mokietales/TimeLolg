@@ -89,7 +89,7 @@ fun SessionsScreen(repository: TimeLogRepository) {
         LazyColumn(modifier = Modifier.fillMaxSize()) {
             item {
                 PageTitle(
-                    eyebrow = "记录",
+                    eyebrow = "时间线",
                     title = "${filtered.size} 条"
                 )
             }
@@ -101,7 +101,7 @@ fun SessionsScreen(repository: TimeLogRepository) {
                     if (sessions.isEmpty()) {
                         EmptyState(
                             title = "暂无记录",
-                            subtitle = "点击 + 补录时间，或在「现在」页开始计时。"
+                            subtitle = "点击 + 补录时间，或在「计时」页开始计时。"
                         )
                     } else {
                         EmptyState(

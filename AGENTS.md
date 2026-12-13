@@ -53,9 +53,10 @@ that as the full sequence above. Do not ask for confirmation between steps.
 
 | Concept | Name | 中文 |
 |---|---|---|
-| Bucket time accumulates into | **Track** | 跑道 |
+| Bucket time accumulates into | **Track** | 跑道 / 主题 |
 | One continuous logged time span | **Session** | 记录 |
 | Apportionment row | **SessionTrackAllocation** | — |
+| Playlist of tracks to work through | **Task list** | 清单 |
 
 A Session can apportion its time across multiple Tracks. The DAO enforces
 `SUM(allocation.durationMs) == session.durationMs` strictly (no

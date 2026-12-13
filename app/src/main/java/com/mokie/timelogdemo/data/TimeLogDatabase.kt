@@ -10,14 +10,18 @@ import androidx.room.RoomDatabase
         TrackEntity::class,
         TrackInheritanceEntity::class,
         SessionEntity::class,
-        SessionTrackAllocationEntity::class
+        SessionTrackAllocationEntity::class,
+        TaskListEntity::class,
+        TaskListEntryEntity::class,
+        TaskListTrackStateEntity::class
     ],
-    version = 6,
+    version = 7,
     exportSchema = false
 )
 abstract class TimeLogDatabase : RoomDatabase() {
     abstract fun trackDao(): TrackDao
     abstract fun sessionDao(): SessionDao
+    abstract fun taskListDao(): TaskListDao
 
     companion object {
         @Volatile

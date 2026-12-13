@@ -197,7 +197,7 @@ fun NowScreen(
         ) {
             PageTitle(
                 eyebrow = TimeFormat.weekdayLong(dayStart),
-                title = "现在"
+                title = "计时"
             )
 
             IdleSection(

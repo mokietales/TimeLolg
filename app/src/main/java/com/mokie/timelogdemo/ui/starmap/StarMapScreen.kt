@@ -101,7 +101,7 @@ fun StarMapScreen(
             current == null -> Spacer(Modifier.fillMaxSize())
             current.tracks.isEmpty() -> EmptyState(
                 title = "还没有主题",
-                subtitle = "在「现在」页创建主题后即可查看关系网络。"
+                subtitle = "在「计时」页创建主题后即可查看关系网络。"
             )
             else -> GraphCanvas(
                 tree = current,

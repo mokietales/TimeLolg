@@ -17,6 +17,7 @@ import androidx.compose.material.icons.outlined.AccessTime
 import androidx.compose.material.icons.outlined.AccountTree
 import androidx.compose.material.icons.outlined.Insights
 import androidx.compose.material.icons.automirrored.outlined.ListAlt
+import androidx.compose.material.icons.automirrored.outlined.PlaylistPlay
 import android.Manifest
 import android.os.Build
 import androidx.activity.compose.BackHandler
@@ -49,12 +50,14 @@ import com.mokie.timelogdemo.ui.now.TrackDetailScreen
 import com.mokie.timelogdemo.ui.starmap.StarMapScreen
 import com.mokie.timelogdemo.ui.sessions.SessionsScreen
 import com.mokie.timelogdemo.ui.stats.StatsScreen
+import com.mokie.timelogdemo.ui.tasklist.TaskListScreen
 
 private enum class Tab(val title: String, val icon: ImageVector) {
-    Now("现在", Icons.Outlined.AccessTime),
-    Stats("复盘", Icons.Outlined.Insights),
-    Review("导图", Icons.Outlined.AccountTree),
-    Sessions("记录", Icons.AutoMirrored.Outlined.ListAlt)
+    Now("计时", Icons.Outlined.AccessTime),
+    Tasks("清单", Icons.AutoMirrored.Outlined.PlaylistPlay),
+    Stats("回顾", Icons.Outlined.Insights),
+    Review("主题", Icons.Outlined.AccountTree),
+    Sessions("时间线", Icons.AutoMirrored.Outlined.ListAlt)
 }
 
 /**
@@ -159,6 +162,11 @@ fun TimeLogApp(
                         },
                         onOpenTrackDetail = { id -> pushDetail(id) },
                         onOpenStarMap = { pushStarMap() }
+                    )
+                    Tab.Tasks -> TaskListScreen(
+                        repository = repository,
+                        session = session,
+                        onStartTrack = { track -> switchTo(track) }
                     )
                     Tab.Stats -> StatsScreen(
                         repository = repository,

@@ -81,7 +81,7 @@ private data class PeriodStats(
 private const val CHART_TRACKS = 6
 
 /**
- * 复盘: where the time went over a week or month. Time is bucketed by the day a
+ * 回顾: where the time went over a week or month. Time is bucketed by the day a
  * session started, matching the Records timeline.
  */
 @Composable
@@ -107,7 +107,7 @@ fun StatsScreen(
 
     LazyColumn(modifier = Modifier.fillMaxSize()) {
         item(key = "title") {
-            PageTitle(eyebrow = rangeLabel(period), title = "复盘")
+            PageTitle(eyebrow = rangeLabel(period), title = "回顾")
         }
         item(key = "period") {
             PeriodBar(
@@ -150,7 +150,7 @@ fun StatsScreen(
             item(key = "empty") {
                 EmptyState(
                     title = "这段时间没有记录",
-                    subtitle = "换个时间段看看，或去「现在」页开始计时。"
+                    subtitle = "换个时间段看看，或去「计时」页开始计时。"
                 )
             }
         } else {

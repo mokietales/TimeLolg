@@ -47,7 +47,7 @@ import com.mokie.timelogdemo.ui.util.TimeFormat
 import kotlinx.coroutines.launch
 
 /**
- * The 导图 tab: an indented outliner over the Track DAG. A node with multiple
+ * The 主题 tab: an indented outliner over the Track DAG. A node with multiple
  * parents appears under each — annotated with an "↗ N" badge so the user knows
  * it's shared.
  *
@@ -80,14 +80,14 @@ fun MindMapScreen(
         item(key = "page-title") {
             PageTitle(
                 eyebrow = "主题结构",
-                title = "导图"
+                title = "主题"
             )
         }
         if (current.tracks.isEmpty()) {
             item(key = "empty") {
                 EmptyState(
                     title = "还没有主题",
-                    subtitle = "在「现在」页创建一个主题即可开始。"
+                    subtitle = "在「计时」页创建一个主题即可开始。"
                 )
             }
         }
